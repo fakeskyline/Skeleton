@@ -155,8 +155,12 @@ class MainActivity : Activity(), TextureView.SurfaceTextureListener {
         super.onResume()
         if (!wallpaperPromptStarted) {
             wallpaperPromptStarted = true
-            window.decorView.post {
-                if (!isFinishing) openWallpaperPicker()
+            val expected = ComponentName(this, MemeWallpaperService::class.java)
+            val alreadyApplied = WallpaperManager.getInstance(this).wallpaperInfo?.component == expected
+            if (!alreadyApplied) {
+                window.decorView.post {
+                    if (!isFinishing) openWallpaperPicker()
+                }
             }
         }
     }
