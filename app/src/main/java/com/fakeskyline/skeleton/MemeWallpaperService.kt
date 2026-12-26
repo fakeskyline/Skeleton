@@ -51,6 +51,8 @@ class MemeWallpaperService : WallpaperService() {
                 media.setDataSource(descriptor.fileDescriptor, descriptor.startOffset, descriptor.length)
                 descriptor.close()
                 media.setDisplay(holder)
+                // Fill the wallpaper surface completely; crop excess edges if aspect ratios differ.
+                media.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
                 media.isLooping = true
                 media.setVolume(0f, 0f)
                 media.setOnPreparedListener {
