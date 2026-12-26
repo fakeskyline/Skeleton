@@ -1,21 +1,16 @@
 package com.fakeskyline.skeleton
 
-import android.service.wallpaper.WallpaperService
 import android.media.MediaPlayer
+import android.service.wallpaper.WallpaperService
 import android.view.SurfaceHolder
 
 class MemeWallpaperService : WallpaperService() {
     override fun onCreateEngine(): Engine = MemeEngine()
 
-    private inner class MemeEngine : Engine(), SurfaceHolder.Callback {
+    private inner class MemeEngine : Engine() {
         private var player: MediaPlayer? = null
         private var visible = false
         private var surfaceReady = false
-
-        override fun onCreate(surfaceHolder: SurfaceHolder) {
-            super.onCreate(surfaceHolder)
-            surfaceHolder.addCallback(this)
-        }
 
         override fun onSurfaceCreated(holder: SurfaceHolder) {
             super.onSurfaceCreated(holder)
@@ -44,7 +39,6 @@ class MemeWallpaperService : WallpaperService() {
         }
 
         override fun onDestroy() {
-            surfaceHolder.removeCallback(this)
             releasePlayer()
             super.onDestroy()
         }
@@ -78,7 +72,7 @@ class MemeWallpaperService : WallpaperService() {
                 try {
                     it.setOnPreparedListener(null)
                     it.setOnErrorListener(null)
-                    it.stop()
+                    if (it.isPlaying) it.stop()
                 } catch (_: Exception) {
                 }
                 it.release()
